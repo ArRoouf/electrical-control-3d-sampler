@@ -1,0 +1,14 @@
+_hex_body = cyl(0.015, 0.014, segs=6) | bevel("top_rim", 0.0015) | add(cyl(0.012, 0.018, segs=24), at=(0,0,0.014)) | add(cyl(0.012, 0.014, segs=24), at=(0,0,-0.012)) | cut(cyl(0.0075, 0.052, segs=20)) | mat("brass", color=(0.82,0.62,0.24), metallic=0.90, roughness=0.24)
+_dome_nut = cyl(0.0145, 0.014, segs=6) | bevel("all", 0.002) | cut(cyl(0.0075, 0.020, segs=20)) | mat("brass", color=(0.82,0.62,0.24), metallic=0.90, roughness=0.24)
+_seal = pipe(0.011, 0.007, 0.010, segs=24) | mat("charcoal_rubber", color=(0.24,0.25,0.28), metallic=0.05, roughness=0.70)
+_locknut = cyl(0.016, 0.006, segs=6) | bevel("top_rim", 0.001) | cut(cyl(0.0115, 0.010, segs=20)) | mat("brushed_steel", color=(0.72,0.75,0.79), metallic=0.92, roughness=0.22)
+
+gland_a = _hex_body | move(-0.022,0,0)
+nut_a = _dome_nut | move(-0.022,0,0.025)
+seal_a = _seal | move(-0.022,0,0.018)
+lock_a = _locknut | move(-0.022,0,-0.014)
+
+gland_b = _hex_body | move(0.022,0,0)
+nut_b = _dome_nut | move(0.022,0,0.025)
+seal_b = _seal | move(0.022,0,0.018)
+lock_b = _locknut | move(0.022,0,-0.014)

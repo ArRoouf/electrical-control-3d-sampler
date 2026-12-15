@@ -1,0 +1,11 @@
+_body = box(0.054, 0.072, 0.082) | bevel("all", 0.0025) | cut(box(0.058, 0.036, 0.010), at=(0,0,-0.038)) | mat("breaker_ivory", color=(0.84,0.85,0.87), metallic=0.06, roughness=0.48)
+_front = box(0.052, 0.024, 0.044) | bevel("all", 0.002) | mat("breaker_ivory", color=(0.84,0.85,0.87), metallic=0.06, roughness=0.48)
+_toggle = box(0.042, 0.016, 0.010) | bevel("all", 0.002) | rot(-25,0,0) | mat("safety_blue", color=(0.14,0.38,0.74), metallic=0.12, roughness=0.40)
+_din = box(0.076, 0.035, 0.007) | bevel("all", 0.001) | mat("brushed_steel", color=(0.72,0.75,0.79), metallic=0.92, roughness=0.22)
+_screw = cyl(0.004, 0.008, segs=12) | mat("brass", color=(0.82,0.62,0.24), metallic=0.90, roughness=0.24)
+
+body = _body
+front = _front | move(0,0.042,0)
+toggle = _toggle | move(0,0.054,0.006)
+din_rail = _din | move(0,-0.038,0)
+terminals = _screw | move(-0.018,0.022,0.038) | add(_screw, at=(0,0.022,0.038)) | add(_screw, at=(0.018,0.022,0.038)) | add(_screw, at=(-0.018,0.022,-0.038)) | add(_screw, at=(0,0.022,-0.038)) | add(_screw, at=(0.018,0.022,-0.038))

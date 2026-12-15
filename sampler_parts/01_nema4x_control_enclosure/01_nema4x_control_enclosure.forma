@@ -1,0 +1,15 @@
+_shell = box(0.180, 0.120, 0.220) | bevel("all", 0.006, segs=2) | mat("enclosure_gray", color=(0.54,0.58,0.62), metallic=0.65, roughness=0.40)
+_door = box(0.164, 0.014, 0.204) | bevel("all", 0.003) | mat("door_light", color=(0.66,0.70,0.74), metallic=0.68, roughness=0.35)
+_gasket = box(0.170, 0.006, 0.210) | mat("charcoal_rubber", color=(0.24,0.25,0.28), metallic=0.05, roughness=0.70)
+_hinge = cyl(0.005, 0.026, segs=16) | mat("chrome", color=(0.86,0.89,0.92), metallic=0.95, roughness=0.12)
+_latch = box(0.014, 0.012, 0.024) | bevel("all", 0.002) | add(cyl(0.005, 0.008, segs=16) | rot(90,0,0), at=(0,0.007,0)) | mat("gunmetal", color=(0.30,0.33,0.37), metallic=0.86, roughness=0.28)
+_gland = cyl(0.011, 0.016, segs=6) | add(cyl(0.008, 0.012, segs=20), at=(0,0,-0.010)) | mat("brass", color=(0.82,0.62,0.24), metallic=0.90, roughness=0.24)
+_ear = box(0.022, 0.006, 0.022) | bevel("all", 0.002) | cut(cyl(0.004, 0.012, segs=14) | rot(90,0,0)) | mat("brushed_steel", color=(0.72,0.75,0.79), metallic=0.90, roughness=0.24)
+
+body = _shell
+gasket = _gasket | move(0,0.060,0)
+door = _door | move(0,0.066,0)
+hinges = _hinge | move(-0.084,0.064,0.065) | add(_hinge, at=(-0.084,0.064,-0.065))
+latches = _latch | move(0.072,0.074,0.055) | add(_latch, at=(0.072,0.074,-0.055))
+glands = _gland | move(-0.045,0,-0.116) | add(_gland, at=(0,0,-0.116)) | add(_gland, at=(0.045,0,-0.116))
+ears = _ear | move(0.096,-0.056,0.096) | add(_ear, at=(-0.096,-0.056,0.096)) | add(_ear, at=(0.096,-0.056,-0.096)) | add(_ear, at=(-0.096,-0.056,-0.096))

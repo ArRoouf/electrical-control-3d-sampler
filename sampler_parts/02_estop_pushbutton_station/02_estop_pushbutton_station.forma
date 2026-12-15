@@ -1,0 +1,15 @@
+_base = box(0.078, 0.078, 0.048) | bevel("all", 0.004, segs=2) | mat("charcoal_abs", color=(0.24,0.26,0.29), metallic=0.08, roughness=0.52)
+_lid = box(0.076, 0.076, 0.018) | bevel("all", 0.004, segs=2) | mat("safety_yellow", color=(0.94,0.74,0.08), metallic=0.10, roughness=0.38)
+_collar = pipe(0.024, 0.016, 0.010, segs=32) | bevel("top_rim", 0.0015) | mat("charcoal_abs", color=(0.24,0.26,0.29), metallic=0.08, roughness=0.52)
+_stem = cyl(0.009, 0.016, segs=24) | mat("chrome", color=(0.86,0.89,0.92), metallic=0.95, roughness=0.12)
+_mushroom = revolve([(0,0),(0.016,0),(0.023,0.006),(0.024,0.014),(0.018,0.020),(0.008,0.022),(0,0.022)], segs=32) | mat("safety_red", color=(0.84,0.14,0.12), metallic=0.12, roughness=0.35)
+_gland = cyl(0.010, 0.018, segs=6) | rot(90,0,0) | mat("brass", color=(0.82,0.62,0.24), metallic=0.90, roughness=0.24)
+_screw = cyl(0.003, 0.004, segs=12) | mat("brushed_steel", color=(0.74,0.77,0.81), metallic=0.90, roughness=0.22)
+
+base = _base
+lid = _lid | move(0,0,0.030)
+collar = _collar | move(0,0,0.042)
+stem = _stem | move(0,0,0.050)
+button = _mushroom | move(0,0,0.054)
+gland = _gland | move(0,-0.044,-0.005)
+screws = _screw | move(0.030,0.030,0.039) | add(_screw, at=(-0.030,0.030,0.039)) | add(_screw, at=(0.030,-0.030,0.039)) | add(_screw, at=(-0.030,-0.030,0.039))
